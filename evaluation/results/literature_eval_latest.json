@@ -1,0 +1,433 @@
+{
+  "timestamp": "2026-12-16T08:53:49+00:00",
+  "description": "Known-item literature retrieval evaluation; topics are derived from paper titles and expected PMIDs are the target papers. Recall@5 uses the raw PubMed top-5 retrieved PMIDs; selected PMIDs are the evidence-backed subset after reranking. Claims are deterministic verbatim extracts from evidence chunks.",
+  "queries": [
+    {
+      "id": "cd3_deficiencies",
+      "topic": "CD3 deficiencies",
+      "expected_pmids": [
+        "16264327"
+      ],
+      "retrieved_pmids": [
+        "15546002",
+        "38992472",
+        "36944331",
+        "15640687",
+        "16264327"
+      ],
+      "selected_pmids": [
+        "15640687",
+        "38992472"
+      ],
+      "hits": [
+        "16264327"
+      ],
+      "recall_at_5": 1.0,
+      "total_count": 192,
+      "query": "(CD3D[tiab] OR CD3E[tiab] OR CD3G[tiab] OR CD247[tiab] OR CD3Z[tiab] OR \"CD3 delta\"[tiab] OR \"CD3 epsilon\"[tiab] OR \"CD3 gamma\"[tiab] OR \"CD3 deficiency\"[tiab] OR \"CD3 deficiencies\"[tiab] OR \"CD3 complex deficiency\"[tiab]) AND (deficiency[tiab] OR deficiencies[tiab] OR deficient[tiab] OR immunodeficiency[tiab] OR immunodeficiencies[tiab] OR \"combined immunodeficiency\"[tiab] OR \"severe combined immunodeficiency\"[tiab] OR SCID[tiab])",
+      "query_rationale": "The topic covers CD3 deficiencies, which arise from defects in specific CD3 complex genes (CD3D, CD3E, CD3G, CD247/CD3Z). The query preserves each gene symbol and pairs them with deficiency/immunodeficiency terms to capture both supporting and conflicting clinical and mechanistic evidence without excluding counterexamples.",
+      "keywords": [
+        "CD3D",
+        "CD3E",
+        "CD3G",
+        "CD247",
+        "CD3Z",
+        "CD3 deficiency",
+        "combined immunodeficiency",
+        "severe combined immunodeficiency",
+        "SCID"
+      ],
+      "evidence_count": 5,
+      "claim_count": 5,
+      "supported_claim_count": 5,
+      "claim_support_rate": 1.0,
+      "evidence_preview": [
+        {
+          "pmid": "15640687",
+          "title": "CD3 delta immunodeficiency.",
+          "chunk_id": "15640687:abstract:0"
+        },
+        {
+          "pmid": "15640687",
+          "title": "CD3 delta immunodeficiency.",
+          "chunk_id": "15640687:abstract:1"
+        },
+        {
+          "pmid": "15640687",
+          "title": "CD3 delta immunodeficiency.",
+          "chunk_id": "15640687:abstract:3"
+        },
+        {
+          "pmid": "38992472",
+          "title": "Nonsense CD247 mutations show dominant-negative features in T-cell receptor expression and function.",
+          "chunk_id": "38992472:abstract:0"
+        },
+        {
+          "pmid": "38992472",
+          "title": "Nonsense CD247 mutations show dominant-negative features in T-cell receptor expression and function.",
+          "chunk_id": "38992472:abstract:4"
+        }
+      ],
+      "latency_s": 11.07211241699406,
+      "llm": {
+        "calls": 1,
+        "prompt_tokens": 338,
+        "completion_tokens": 803,
+        "total_tokens": 1141,
+        "duration_s": 6.5319708330061985,
+        "by_model": {
+          "deepseek-flash": {
+            "calls": 1,
+            "prompt_tokens": 338,
+            "completion_tokens": 803,
+            "total_tokens": 1141,
+            "duration_s": 6.5319708330061985
+          }
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "cd3e_omalizumab",
+      "topic": "CD3E as a new predictive biomarker of response to omalizumab treatment in asthma patients",
+      "expected_pmids": [
+        "33578181"
+      ],
+      "retrieved_pmids": [
+        "33578181"
+      ],
+      "selected_pmids": [
+        "33578181"
+      ],
+      "hits": [
+        "33578181"
+      ],
+      "recall_at_5": 1.0,
+      "total_count": 1,
+      "query": "(CD3E[tiab] OR \"CD3 epsilon\"[tiab] OR CD3e[tiab]) AND (omalizumab[tiab] OR Xolair[tiab]) AND (asthma[tiab] OR asthmatic[tiab] OR asthma[MeSH Terms]) AND (biomarker*[tiab] OR predictive[tiab] OR prediction[tiab] OR response[tiab] OR responder*[tiab] OR non-responder*[tiab] OR treatment outcome[tiab] OR immunophenotyp*[tiab] OR \"flow cytometry\"[tiab] OR single-cell[tiab] OR scRNA-seq[tiab] OR RNA-seq[tiab])",
+      "query_rationale": "This query preserves the specific gene symbol CD3E and combines it with omalizumab, asthma, and biomarker/predictive-response terms. It includes immunophenotyping, flow cytometry, single-cell, and RNA-seq terms to capture evidence relevant to CD3E as a predictive biomarker while retaining response and non-response language to retrieve both supporting and conflicting evidence.",
+      "keywords": [
+        "CD3E",
+        "omalizumab",
+        "Xolair",
+        "asthma",
+        "predictive biomarker",
+        "treatment response",
+        "biomarker",
+        "immunophenotyping",
+        "flow cytometry",
+        "single-cell RNA-seq",
+        "scRNA-seq",
+        "responder",
+        "non-responder"
+      ],
+      "evidence_count": 5,
+      "claim_count": 5,
+      "supported_claim_count": 5,
+      "claim_support_rate": 1.0,
+      "evidence_preview": [
+        {
+          "pmid": "33578181",
+          "title": "CD3E as a new predictive biomarker of response to omalizumab treatment in asthma patients: Evidence from bioinformatic analysis.",
+          "chunk_id": "33578181:abstract:4"
+        },
+        {
+          "pmid": "33578181",
+          "title": "CD3E as a new predictive biomarker of response to omalizumab treatment in asthma patients: Evidence from bioinformatic analysis.",
+          "chunk_id": "33578181:abstract:0"
+        },
+        {
+          "pmid": "33578181",
+          "title": "CD3E as a new predictive biomarker of response to omalizumab treatment in asthma patients: Evidence from bioinformatic analysis.",
+          "chunk_id": "33578181:abstract:1"
+        },
+        {
+          "pmid": "33578181",
+          "title": "CD3E as a new predictive biomarker of response to omalizumab treatment in asthma patients: Evidence from bioinformatic analysis.",
+          "chunk_id": "33578181:abstract:2"
+        },
+        {
+          "pmid": "33578181",
+          "title": "CD3E as a new predictive biomarker of response to omalizumab treatment in asthma patients: Evidence from bioinformatic analysis.",
+          "chunk_id": "33578181:abstract:3"
+        }
+      ],
+      "latency_s": 8.881355667006574,
+      "llm": {
+        "calls": 1,
+        "prompt_tokens": 353,
+        "completion_tokens": 732,
+        "total_tokens": 1085,
+        "duration_s": 5.808477250000578,
+        "by_model": {
+          "deepseek-flash": {
+            "calls": 1,
+            "prompt_tokens": 353,
+            "completion_tokens": 732,
+            "total_tokens": 1085,
+            "duration_s": 5.808477250000578
+          }
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "anti_cd3_bispecific",
+      "topic": "Characterization of anti-CD3 antibodies in clinically available bispecific T cell engagers",
+      "expected_pmids": [
+        "40987715"
+      ],
+      "retrieved_pmids": [
+        "40641219",
+        "25637431",
+        "37501154",
+        "40987715",
+        "30698484"
+      ],
+      "selected_pmids": [
+        "40987715",
+        "37501154",
+        "25637431",
+        "30698484"
+      ],
+      "hits": [
+        "40987715"
+      ],
+      "recall_at_5": 1.0,
+      "total_count": 99,
+      "query": "(\"anti-CD3\"[tiab] OR \"anti-CD3 antibody\"[tiab] OR \"anti-CD3 antibodies\"[tiab] OR \"CD3 antibody\"[tiab] OR \"CD3 antibodies\"[tiab] OR \"CD3-directed\"[tiab] OR \"CD3-binding\"[tiab] OR \"CD3 binding\"[tiab]) AND (\"bispecific T-cell engager\"[tiab] OR \"bispecific T-cell engagers\"[tiab] OR \"bispecific T cell engager\"[tiab] OR \"bispecific T cell engagers\"[tiab] OR BiTE[tiab] OR \"T-cell engager\"[tiab] OR \"T-cell engagers\"[tiab] OR \"T cell engager\"[tiab] OR \"T cell engagers\"[tiab] OR \"bispecific antibody\"[tiab] OR \"bispecific antibodies\"[tiab]) AND (characterization[tiab] OR characterisation[tiab] OR binding[tiab] OR epitope[tiab] OR affinity[tiab] OR \"flow cytometry\"[tiab] OR immunophenotyping[tiab] OR \"single-cell RNA-seq\"[tiab] OR scRNA-seq[tiab] OR \"CD3 epsilon\"[tiab] OR CD3D[tiab] OR CD3E[tiab]) AND (clinical[tiab] OR clinically[tiab] OR approved[tiab] OR \"FDA-approved\"[tiab] OR \"EMA-approved\"[tiab] OR marketed[tiab] OR available[tiab] OR \"in clinical use\"[tiab])",
+      "query_rationale": "Combines anti-CD3 antibody terms with bispecific T-cell engager terminology, characterization/assay terms, and clinical availability terms. This should retrieve studies characterizing CD3-binding arms of clinically used bispecific T-cell engagers while retaining both supporting and conflicting evidence.",
+      "keywords": [
+        "anti-CD3 antibody",
+        "bispecific T-cell engager",
+        "BiTE",
+        "CD3-binding",
+        "characterization",
+        "epitope",
+        "affinity",
+        "flow cytometry",
+        "single-cell RNA-seq",
+        "clinically available"
+      ],
+      "evidence_count": 5,
+      "claim_count": 5,
+      "supported_claim_count": 5,
+      "claim_support_rate": 1.0,
+      "evidence_preview": [
+        {
+          "pmid": "40987715",
+          "title": "Characterization of anti-CD3 antibodies in clinically available bispecific T cell engagers.",
+          "chunk_id": "40987715:abstract:0"
+        },
+        {
+          "pmid": "37501154",
+          "title": "Bi- and trispecific immune cell engagers for immunotherapy of hematological malignancies.",
+          "chunk_id": "37501154:abstract:2"
+        },
+        {
+          "pmid": "25637431",
+          "title": "Alternative molecular formats and therapeutic applications for bispecific antibodies.",
+          "chunk_id": "25637431:abstract:0"
+        },
+        {
+          "pmid": "37501154",
+          "title": "Bi- and trispecific immune cell engagers for immunotherapy of hematological malignancies.",
+          "chunk_id": "37501154:abstract:3"
+        },
+        {
+          "pmid": "30698484",
+          "title": "Efficient tumor killing and minimal cytokine release with novel T-cell agonist bispecific antibodies.",
+          "chunk_id": "30698484:abstract:1"
+        }
+      ],
+      "latency_s": 7.074176042006002,
+      "llm": {
+        "calls": 1,
+        "prompt_tokens": 351,
+        "completion_tokens": 1166,
+        "total_tokens": 1517,
+        "duration_s": 5.879991624999093,
+        "by_model": {
+          "deepseek-flash": {
+            "calls": 1,
+            "prompt_tokens": 351,
+            "completion_tokens": 1166,
+            "total_tokens": 1517,
+            "duration_s": 5.879991624999093
+          }
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "cd3e_antibody_engineering",
+      "topic": "Structure-based engineering of a novel CD3epsilon-targeting antibody for reduced polyreactivity",
+      "expected_pmids": [
+        "36991534"
+      ],
+      "retrieved_pmids": [
+        "36991534",
+        "33459147"
+      ],
+      "selected_pmids": [
+        "36991534",
+        "33459147"
+      ],
+      "hits": [
+        "36991534"
+      ],
+      "recall_at_5": 1.0,
+      "total_count": 2,
+      "query": "(CD3epsilon[tiab] OR CD3E[tiab] OR \"CD3 epsilon\"[tiab]) AND (antibody[tiab] OR antibodies[tiab] OR mAb[tiab] OR immunoglobulin[tiab]) AND (\"structure-based engineering\"[tiab] OR \"structure-based\"[tiab] OR \"structure-guided\"[tiab] OR \"rational design\"[tiab]) AND (polyreactivity[tiab] OR polyreactive[tiab] OR \"reduced polyreactivity\"[tiab] OR \"non-specific binding\"[tiab] OR \"off-target binding\"[tiab])",
+      "query_rationale": "Combines the specific target CD3epsilon/CD3E, antibody terms, structure-based engineering terms, and polyreactivity terms. This keeps the query focused on CD3epsilon-targeting antibody engineering for reduced polyreactivity while retaining both engineering and nonspecific-binding concepts that could capture supporting or conflicting evidence.",
+      "keywords": [
+        "CD3epsilon",
+        "CD3E",
+        "CD3 epsilon",
+        "antibody",
+        "structure-based engineering",
+        "polyreactivity",
+        "polyreactive",
+        "non-specific binding"
+      ],
+      "evidence_count": 5,
+      "claim_count": 5,
+      "supported_claim_count": 5,
+      "claim_support_rate": 1.0,
+      "evidence_preview": [
+        {
+          "pmid": "36991534",
+          "title": "Structure-based engineering of a novel CD3ε-targeting antibody for reduced polyreactivity.",
+          "chunk_id": "36991534:abstract:1"
+        },
+        {
+          "pmid": "33459147",
+          "title": "Discovery and optimization of a novel anti-GUCY2c x CD3 bispecific antibody for the treatment of solid tumors.",
+          "chunk_id": "33459147:abstract:2"
+        },
+        {
+          "pmid": "33459147",
+          "title": "Discovery and optimization of a novel anti-GUCY2c x CD3 bispecific antibody for the treatment of solid tumors.",
+          "chunk_id": "33459147:abstract:0"
+        },
+        {
+          "pmid": "36991534",
+          "title": "Structure-based engineering of a novel CD3ε-targeting antibody for reduced polyreactivity.",
+          "chunk_id": "36991534:abstract:3"
+        },
+        {
+          "pmid": "36991534",
+          "title": "Structure-based engineering of a novel CD3ε-targeting antibody for reduced polyreactivity.",
+          "chunk_id": "36991534:abstract:2"
+        }
+      ],
+      "latency_s": 9.650806540987105,
+      "llm": {
+        "calls": 1,
+        "prompt_tokens": 352,
+        "completion_tokens": 847,
+        "total_tokens": 1199,
+        "duration_s": 9.087825583002996,
+        "by_model": {
+          "deepseek-flash": {
+            "calls": 1,
+            "prompt_tokens": 352,
+            "completion_tokens": 847,
+            "total_tokens": 1199,
+            "duration_s": 9.087825583002996
+          }
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "tcell_ra_scrna",
+      "topic": "T cell-related diagnostic model and subtype classification in rheumatoid arthritis single-cell RNA-seq",
+      "expected_pmids": [
+        "38962008"
+      ],
+      "retrieved_pmids": [
+        "41680947",
+        "42233398",
+        "42340574",
+        "42900335",
+        "43108658"
+      ],
+      "selected_pmids": [
+        "43108658",
+        "41680947",
+        "42340574"
+      ],
+      "hits": [],
+      "recall_at_5": 0.0,
+      "total_count": 6,
+      "query": "(\"T cell\"[tiab] OR \"T cells\"[tiab] OR T-cell[tiab] OR T-lymphocyte*[tiab] OR \"T cell-related\"[tiab] OR T-cell-related[tiab]) AND (\"rheumatoid arthritis\"[tiab] OR \"rheumatoid arthritis\"[MeSH Terms]) AND (\"single-cell RNA sequencing\"[tiab] OR \"single-cell RNA-seq\"[tiab] OR scRNA-seq[tiab] OR \"single-cell transcriptomic\"[tiab] OR \"single-cell transcriptomics\"[tiab]) AND (diagnostic[tiab] OR \"diagnostic model\"[tiab] OR \"diagnostic signature\"[tiab] OR biomarker*[tiab] OR \"machine learning\"[tiab]) AND (subtype*[tiab] OR subtyping[tiab] OR classification[tiab] OR \"molecular subtype\"[tiab] OR \"cell subtype\"[tiab])",
+      "query_rationale": "Combines the core concepts needed for the topic: T-cell biology, rheumatoid arthritis, single-cell RNA-seq, diagnostic modeling, and subtype classification. The query preserves the distinctive T cell-related diagnostic model and subtype classification concepts while allowing related terms such as diagnostic signature, biomarker, machine learning, subtyping, and molecular/cell subtype to capture both supporting and conflicting evidence.",
+      "keywords": [
+        "T cell",
+        "T-cell-related",
+        "rheumatoid arthritis",
+        "single-cell RNA sequencing",
+        "scRNA-seq",
+        "diagnostic model",
+        "diagnostic signature",
+        "subtype classification",
+        "subtyping",
+        "machine learning"
+      ],
+      "evidence_count": 5,
+      "claim_count": 5,
+      "supported_claim_count": 5,
+      "claim_support_rate": 1.0,
+      "evidence_preview": [
+        {
+          "pmid": "43108658",
+          "title": "Integrated Multi-Omics Combined With Machine Learning Analysis Identifies SRGN, LITAF, CXCR4, and PSMB9 as Key Biomarkers for Rheumatoid Arthritis Diagnosis.",
+          "chunk_id": "43108658:abstract:0"
+        },
+        {
+          "pmid": "41680947",
+          "title": "Integrative multi-omics analysis reveals CXCL10-driven inflammation and TREM2 + macrophage-plasma cell survival niche as hallmarks of late-stage rheumatoid arthritis.",
+          "chunk_id": "41680947:abstract:2"
+        },
+        {
+          "pmid": "42340574",
+          "title": "Identification of Diagnostic Biomarkers Among Metabolism-related Genes in Rheumatoid Arthritis: Insights into Immune Landscape and Molecular Subtype Characterization.",
+          "chunk_id": "42340574:abstract:6"
+        },
+        {
+          "pmid": "42340574",
+          "title": "Identification of Diagnostic Biomarkers Among Metabolism-related Genes in Rheumatoid Arthritis: Insights into Immune Landscape and Molecular Subtype Characterization.",
+          "chunk_id": "42340574:abstract:1"
+        },
+        {
+          "pmid": "42340574",
+          "title": "Identification of Diagnostic Biomarkers Among Metabolism-related Genes in Rheumatoid Arthritis: Insights into Immune Landscape and Molecular Subtype Characterization.",
+          "chunk_id": "42340574:abstract:4"
+        }
+      ],
+      "latency_s": 6.517040125007043,
+      "llm": {
+        "calls": 1,
+        "prompt_tokens": 350,
+        "completion_tokens": 842,
+        "total_tokens": 1192,
+        "duration_s": 4.554099667002447,
+        "by_model": {
+          "deepseek-flash": {
+            "calls": 1,
+            "prompt_tokens": 350,
+            "completion_tokens": 842,
+            "total_tokens": 1192,
+            "duration_s": 4.554099667002447
+          }
+        }
+      },
+      "error": null
+    }
+  ],
+  "mean_recall_at_5": 0.8,
+  "claim_count": 25,
+  "supported_claim_count": 25,
+  "claim_support_rate": 1.0
+}

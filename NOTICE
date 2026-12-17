@@ -1,0 +1,13 @@
+This project is a derivative work based on:
+
+  Google-Health/consumer-health-research — personal_health_agent
+  https://github.com/Google-Health/consumer-health-research/tree/main/personal_health_agent
+  Copyright 2025 Google LLC
+  Licensed under the Apache License, Version 2.0
+
+The original LICENSE.txt in this directory is retained unchanged.
+Modifications made in this fork are documented in CHANGES.md.
+
+This fork is an independent research/learning project. It is not an
+officially supported Google product, is not intended for clinical use, and
+does not provide medical diagnosis or treatment advice.

@@ -1,0 +1,90 @@
+{
+  "goal": "Inspect the PBMC dataset and execute the standard QC, normalization, HVG selection, dimensionality reduction, clustering, and marker-gene ranking workflow with the user-specified parameters.",
+  "steps": [
+    {
+      "tool": "inspect_dataset",
+      "params": {
+        "head": 5
+      },
+      "reason": "Quick read-only structural overview before running the workflow."
+    },
+    {
+      "tool": "compute_qc_metrics",
+      "params": {
+        "mito_pattern": "^MT-",
+        "percent_top": null
+      },
+      "reason": "Compute per-cell QC metrics required for filtering."
+    },
+    {
+      "tool": "filter_cells_and_genes",
+      "params": {
+        "min_genes": 200,
+        "min_cells": 3,
+        "max_pct_mt": 5.0
+      },
+      "reason": "Drop cells with <200 genes or >5% mito reads and genes detected in <3 cells."
+    },
+    {
+      "tool": "normalize_and_log",
+      "params": {
+        "target_sum": 10000.0
+      },
+      "reason": "Normalize to 10,000 counts per cell and log1p-transform."
+    },
+    {
+      "tool": "select_highly_variable_genes",
+      "params": {
+        "n_top_genes": 2000,
+        "flavor": "seurat"
+      },
+      "reason": "Select 2,000 highly variable genes for PCA."
+    },
+    {
+      "tool": "run_pca",
+      "params": {
+        "n_comps": 50,
+        "use_highly_variable": true,
+        "random_state": 0
+      },
+      "reason": "Compute 50-PC embedding on highly variable genes."
+    },
+    {
+      "tool": "run_neighbors",
+      "params": {
+        "n_neighbors": 10,
+        "n_pcs": 40,
+        "random_state": 0
+      },
+      "reason": "Build kNN graph with 10 neighbors using 40 PCs."
+    },
+    {
+      "tool": "run_umap",
+      "params": {
+        "min_dist": 0.5,
+        "random_state": 0
+      },
+      "reason": "Compute UMAP coordinates from the neighbor graph."
+    },
+    {
+      "tool": "run_leiden",
+      "params": {
+        "resolution": 1.0,
+        "key_added": "leiden",
+        "random_state": 0
+      },
+      "reason": "Cluster cells with Leiden at resolution 1.0, storing labels in 'leiden'."
+    },
+    {
+      "tool": "rank_markers",
+      "params": {
+        "groupby": "leiden",
+        "method": "wilcoxon",
+        "n_genes": 25,
+        "key_added": "rank_genes_groups"
+      },
+      "reason": "Rank top 25 Wilcoxon marker genes per Leiden cluster."
+    }
+  ],
+  "notes": "obs has no columns initially; the 'leiden' column is created by run_leiden and used as rank_markers.groupby. Filtering precedes normalization, and HVG selection precedes PCA as required."
+}

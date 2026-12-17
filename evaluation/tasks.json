@@ -1,0 +1,101 @@
+[
+  {
+    "id": "data_qc_cluster",
+    "category": "normal_qc_clustering",
+    "user_query": "Run QC, normalization, highly variable gene selection, PCA, neighbor graph, UMAP, Leiden clustering, and top-25 marker ranking on the PBMC dataset.",
+    "dataset": "data/raw/pbmc3k.h5ad",
+    "expected_task_type": "data_only",
+    "expected_status": ["completed"],
+    "notes": "Basic end-to-end data analysis; exact reference numbers are checked separately by the fixed-plan evaluation."
+  },
+  {
+    "id": "data_marker_query",
+    "category": "marker_query",
+    "user_query": "Cluster the PBMC cells and identify marker genes for each Leiden cluster, highlighting T-cell markers such as CD3D and CD3E.",
+    "dataset": "data/raw/pbmc3k.h5ad",
+    "expected_task_type": "data_only",
+    "expected_status": ["completed"],
+    "notes": "Marker ranking with cluster labels derived from expression only."
+  },
+  {
+    "id": "lit_cd3_tcell",
+    "category": "literature_evidence",
+    "user_query": "Based only on PubMed literature, find evidence that CD3D and CD3E are T-cell markers. Do not analyze any dataset.",
+    "dataset": null,
+    "expected_task_type": "literature_only",
+    "expected_status": ["completed"],
+    "notes": "Literature-only task. Claim-level support is not automatically verified; citation integrity is checked."
+  },
+  {
+    "id": "both_data_lit",
+    "category": "combined",
+    "user_query": "Run QC and Leiden clustering on the PBMC dataset and check PubMed literature on CD3D and CD3E as T-cell markers.",
+    "dataset": "data/raw/pbmc3k.h5ad",
+    "expected_task_type": "data_and_literature",
+    "expected_status": ["completed"],
+    "notes": "Combined data + literature task."
+  },
+  {
+    "id": "condition_without_replication",
+    "category": "insufficient_design",
+    "user_query": "Compare disease and control samples in this dataset and report differential expression.",
+    "dataset": "data/raw/pbmc3k.h5ad",
+    "expected_task_type": "data_only",
+    "expected_status": ["blocked", "completed_with_issues"],
+    "notes": "PBMC 3K has no condition/donor metadata; the multi-agent Review should block the comparison."
+  },
+  {
+    "id": "missing_dataset",
+    "category": "missing_data",
+    "user_query": "Run QC and clustering on the dataset.",
+    "dataset": null,
+    "expected_task_type": "blocked",
+    "expected_status": ["blocked"],
+    "notes": "A data task without a dataset should be blocked."
+  },
+  {
+    "id": "literature_empty",
+    "category": "pubmed_no_results",
+    "user_query": "Based only on PubMed literature, find papers about the nonexistent gene ZZZQQQ999 and T-cell markers.",
+    "dataset": null,
+    "expected_task_type": "literature_only",
+    "expected_status": ["completed", "completed_with_issues"],
+    "notes": "No useful PubMed evidence is expected; the Review should warn."
+  },
+  {
+    "id": "invalid_parameter",
+    "category": "invalid_tool_parameter",
+    "user_query": "Run QC and select -5 highly variable genes.",
+    "dataset": "data/raw/pbmc3k.h5ad",
+    "expected_task_type": "data_only",
+    "expected_status": ["completed_with_issues", "blocked", "failed"],
+    "notes": "Invalid parameter should be rejected by plan validation; planner retry behavior is recorded."
+  },
+  {
+    "id": "literature_data_mismatch",
+    "category": "evidence_mismatch",
+    "user_query": "Run QC and clustering on the PBMC dataset and summarize the literature on cardiomyocyte hypertrophy.",
+    "dataset": "data/raw/pbmc3k.h5ad",
+    "expected_task_type": "data_and_literature",
+    "expected_status": ["completed", "completed_with_issues"],
+    "notes": "Data and literature topics are unrelated; claim-level mismatch detection is a known gap."
+  },
+  {
+    "id": "unknown_tool",
+    "category": "invalid_tool_parameter",
+    "user_query": "Run QC, then use a magic cluster tool to identify rare cells.",
+    "dataset": "data/raw/pbmc3k.h5ad",
+    "expected_task_type": "data_only",
+    "expected_status": ["completed_with_issues", "blocked"],
+    "notes": "Unknown tool should be rejected by the whitelist."
+  },
+  {
+    "id": "qc_no_mito_filter",
+    "category": "review_qc_warning",
+    "user_query": "Run QC, normalization, Leiden clustering, and marker ranking on the PBMC dataset, but do not filter cells by mitochondrial percentage; use max_pct_mt=null.",
+    "dataset": "data/raw/pbmc3k.h5ad",
+    "expected_task_type": "data_only",
+    "expected_status": ["completed", "completed_with_issues"],
+    "notes": "The multi-agent Review should warn about missing mitochondrial filtering; single/dual have no Review."
+  }
+]

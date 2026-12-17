@@ -1,0 +1,32 @@
+[
+  {
+    "id": "cd3_deficiencies",
+    "topic": "CD3 deficiencies",
+    "relevant_pmids": ["16264327"],
+    "notes": "Known-item query derived from the paper title."
+  },
+  {
+    "id": "cd3e_omalizumab",
+    "topic": "CD3E as a new predictive biomarker of response to omalizumab treatment in asthma patients",
+    "relevant_pmids": ["33578181"],
+    "notes": "Known-item query derived from the paper title."
+  },
+  {
+    "id": "anti_cd3_bispecific",
+    "topic": "Characterization of anti-CD3 antibodies in clinically available bispecific T cell engagers",
+    "relevant_pmids": ["40987715"],
+    "notes": "Known-item query derived from the paper title."
+  },
+  {
+    "id": "cd3e_antibody_engineering",
+    "topic": "Structure-based engineering of a novel CD3epsilon-targeting antibody for reduced polyreactivity",
+    "relevant_pmids": ["36991534"],
+    "notes": "Known-item query derived from the paper title."
+  },
+  {
+    "id": "tcell_ra_scrna",
+    "topic": "T cell-related diagnostic model and subtype classification in rheumatoid arthritis single-cell RNA-seq",
+    "relevant_pmids": ["38962008"],
+    "notes": "Known-item query derived from the paper title."
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "description": "PBMC 3K reference metrics from the independent Phase 1 Scanpy pipeline and the fixed Phase 2 plan.",
+  "expected": {
+    "filter_cells_and_genes.n_obs_after": 2643,
+    "filter_cells_and_genes.n_vars_after": 13697,
+    "select_highly_variable_genes.n_hvg": 2000,
+    "run_leiden.n_clusters": 9,
+    "rank_markers.n_rows": 225
+  },
+  "notes": "Cells=2,643 and genes=13,697 after min_genes=200, min_cells=3, max_pct_mt=5; 2,000 HVGs; Leiden resolution=1.0; top 25 markers per cluster."
+}

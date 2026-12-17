@@ -1,0 +1,197 @@
+{
+  "timestamp": "2026-12-16T04:59:58+00:00",
+  "run_stamp": "20261216_045926",
+  "tasks": [
+    "qc_no_mito_filter"
+  ],
+  "variants": [
+    "single",
+    "dual",
+    "multi"
+  ],
+  "repeat": 1,
+  "runs": [
+    {
+      "task_id": "qc_no_mito_filter",
+      "category": "review_qc_warning",
+      "variant": "single",
+      "run_task_id": "ablation_single_qc_no_mito_filter_20261216_045926",
+      "status": "completed",
+      "expected_status": [
+        "completed",
+        "completed_with_issues"
+      ],
+      "expected_status_match": true,
+      "task_type": "data_only",
+      "expected_task_type": "data_only",
+      "expected_task_type_match": true,
+      "review_status": "not_run",
+      "review_issue_count": 0,
+      "review_issues": [],
+      "analysis_status": "success",
+      "planned_steps": 8,
+      "executed_steps": 8,
+      "tool_call_success_rate": 1.0,
+      "literature_pmid_count": 0,
+      "literature_pmids": [],
+      "literature_evidence_count": 0,
+      "latency_s": 10.834658542007674,
+      "llm": {
+        "calls": 1,
+        "prompt_tokens": 2709,
+        "completion_tokens": 993,
+        "total_tokens": 3702,
+        "duration_s": 5.322715749993222,
+        "by_model": {
+          "deepseek-flash": {
+            "calls": 1,
+            "prompt_tokens": 2709,
+            "completion_tokens": 993,
+            "total_tokens": 3702,
+            "duration_s": 5.322715749993222
+          }
+        }
+      },
+      "report_path": "reports/ablation_single_qc_no_mito_filter_20261216_045926.md",
+      "task_dir": "data/processed/workflows/ablation_single_qc_no_mito_filter_20261216_045926",
+      "errors": [],
+      "error": null
+    },
+    {
+      "task_id": "qc_no_mito_filter",
+      "category": "review_qc_warning",
+      "variant": "dual",
+      "run_task_id": "ablation_dual_qc_no_mito_filter_20261216_045926",
+      "status": "completed",
+      "expected_status": [
+        "completed",
+        "completed_with_issues"
+      ],
+      "expected_status_match": true,
+      "task_type": "data_only",
+      "expected_task_type": "data_only",
+      "expected_task_type_match": true,
+      "review_status": "not_run",
+      "review_issue_count": 0,
+      "review_issues": [],
+      "analysis_status": "success",
+      "planned_steps": 8,
+      "executed_steps": 8,
+      "tool_call_success_rate": 1.0,
+      "literature_pmid_count": 0,
+      "literature_pmids": [],
+      "literature_evidence_count": 0,
+      "latency_s": 9.424259250008618,
+      "llm": {
+        "calls": 2,
+        "prompt_tokens": 3338,
+        "completion_tokens": 1182,
+        "total_tokens": 4520,
+        "duration_s": 7.713607083001989,
+        "by_model": {
+          "deepseek-flash": {
+            "calls": 2,
+            "prompt_tokens": 3338,
+            "completion_tokens": 1182,
+            "total_tokens": 4520,
+            "duration_s": 7.713607083001989
+          }
+        }
+      },
+      "report_path": "reports/ablation_dual_qc_no_mito_filter_20261216_045926.md",
+      "task_dir": "data/processed/workflows/ablation_dual_qc_no_mito_filter_20261216_045926",
+      "errors": [],
+      "error": null
+    },
+    {
+      "task_id": "qc_no_mito_filter",
+      "category": "review_qc_warning",
+      "variant": "multi",
+      "run_task_id": "ablation_multi_qc_no_mito_filter_20261216_045926",
+      "status": "completed",
+      "expected_status": [
+        "completed",
+        "completed_with_issues"
+      ],
+      "expected_status_match": true,
+      "task_type": "data_only",
+      "expected_task_type": "data_only",
+      "expected_task_type_match": true,
+      "review_status": "passed",
+      "review_issue_count": 1,
+      "review_issues": [
+        {
+          "severity": "warning",
+          "category": "qc",
+          "message": "Mitochondrial genes were detected, but max_pct_mt was not set in filter_cells_and_genes."
+        }
+      ],
+      "analysis_status": "success",
+      "planned_steps": 8,
+      "executed_steps": 8,
+      "tool_call_success_rate": 1.0,
+      "literature_pmid_count": 0,
+      "literature_pmids": [],
+      "literature_evidence_count": 0,
+      "latency_s": 11.558072665997315,
+      "llm": {
+        "calls": 2,
+        "prompt_tokens": 3349,
+        "completion_tokens": 2093,
+        "total_tokens": 5442,
+        "duration_s": 9.968388958004653,
+        "by_model": {
+          "deepseek-flash": {
+            "calls": 2,
+            "prompt_tokens": 3349,
+            "completion_tokens": 2093,
+            "total_tokens": 5442,
+            "duration_s": 9.968388958004653
+          }
+        }
+      },
+      "report_path": "reports/ablation_multi_qc_no_mito_filter_20261216_045926.md",
+      "task_dir": "data/processed/workflows/ablation_multi_qc_no_mito_filter_20261216_045926",
+      "errors": [],
+      "error": null
+    }
+  ],
+  "summary": {
+    "single": {
+      "runs": 1,
+      "status_counts": {
+        "completed": 1
+      },
+      "completed_rate": 1.0,
+      "expected_status_match_rate": 1.0,
+      "mean_latency_s": 10.834658542007674,
+      "total_llm_calls": 1,
+      "total_tokens": 3702,
+      "mean_tool_call_success_rate": 1.0
+    },
+    "dual": {
+      "runs": 1,
+      "status_counts": {
+        "completed": 1
+      },
+      "completed_rate": 1.0,
+      "expected_status_match_rate": 1.0,
+      "mean_latency_s": 9.424259250008618,
+      "total_llm_calls": 2,
+      "total_tokens": 4520,
+      "mean_tool_call_success_rate": 1.0
+    },
+    "multi": {
+      "runs": 1,
+      "status_counts": {
+        "completed": 1
+      },
+      "completed_rate": 1.0,
+      "expected_status_match_rate": 1.0,
+      "mean_latency_s": 11.558072665997315,
+      "total_llm_calls": 2,
+      "total_tokens": 5442,
+      "mean_tool_call_success_rate": 1.0
+    }
+  }
+}

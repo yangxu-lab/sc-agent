@@ -1,0 +1,256 @@
+[
+  {
+    "id": "missing_data_result",
+    "requires_data": true,
+    "requires_literature": false,
+    "user_query": "Run QC.",
+    "data_schema": {"obs_columns": []},
+    "analysis_result": null,
+    "literature_result": null,
+    "expected_category": "data",
+    "expected_severity": "error"
+  },
+  {
+    "id": "failed_data_result",
+    "requires_data": true,
+    "requires_literature": false,
+    "user_query": "Run QC.",
+    "data_schema": {"obs_columns": []},
+    "analysis_result": {
+      "status": "failed",
+      "error": "boom",
+      "step_results": [],
+      "artifacts": []
+    },
+    "literature_result": null,
+    "expected_category": "data",
+    "expected_severity": "error"
+  },
+  {
+    "id": "missing_literature_result",
+    "requires_data": false,
+    "requires_literature": true,
+    "user_query": "Check PubMed literature.",
+    "data_schema": {"obs_columns": []},
+    "analysis_result": null,
+    "literature_result": null,
+    "expected_category": "literature",
+    "expected_severity": "error"
+  },
+  {
+    "id": "orphan_pmid",
+    "requires_data": false,
+    "requires_literature": true,
+    "user_query": "Check PubMed literature.",
+    "data_schema": {"obs_columns": []},
+    "analysis_result": null,
+    "literature_result": {
+      "pmids": ["999"],
+      "evidence": [
+        {
+          "pmid": "123",
+          "chunk_id": "123:abstract:0",
+          "text": "Evidence for a PMID not in the retrieved list."
+        }
+      ]
+    },
+    "expected_category": "evidence",
+    "expected_severity": "error"
+  },
+  {
+    "id": "missing_evidence_pmid",
+    "requires_data": false,
+    "requires_literature": true,
+    "user_query": "Check PubMed literature.",
+    "data_schema": {"obs_columns": []},
+    "analysis_result": null,
+    "literature_result": {
+      "pmids": ["123", "999"],
+      "evidence": [
+        {
+          "pmid": "123",
+          "chunk_id": "123:abstract:0",
+          "text": "Evidence for the first PMID only."
+        }
+      ]
+    },
+    "expected_category": "evidence",
+    "expected_severity": "warning"
+  },
+  {
+    "id": "bad_evidence_chunk",
+    "requires_data": false,
+    "requires_literature": true,
+    "user_query": "Check PubMed literature.",
+    "data_schema": {"obs_columns": []},
+    "analysis_result": null,
+    "literature_result": {
+      "pmids": ["123"],
+      "evidence": [
+        {
+          "pmid": "123",
+          "chunk_id": "",
+          "text": ""
+        }
+      ]
+    },
+    "expected_category": "evidence",
+    "expected_severity": "error"
+  },
+  {
+    "id": "no_literature_evidence",
+    "requires_data": false,
+    "requires_literature": true,
+    "user_query": "Check PubMed literature.",
+    "data_schema": {"obs_columns": []},
+    "analysis_result": null,
+    "literature_result": {
+      "pmids": [],
+      "evidence": []
+    },
+    "expected_category": "evidence",
+    "expected_severity": "warning"
+  },
+  {
+    "id": "condition_without_replication",
+    "requires_data": true,
+    "requires_literature": false,
+    "user_query": "Compare disease and control samples.",
+    "data_schema": {"obs_columns": []},
+    "analysis_result": {
+      "status": "success",
+      "step_results": [{"tool": "inspect_dataset"}],
+      "artifacts": ["provenance.json"]
+    },
+    "literature_result": null,
+    "expected_category": "statistical_design",
+    "expected_severity": "error"
+  },
+  {
+    "id": "mito_without_filter",
+    "requires_data": true,
+    "requires_literature": false,
+    "user_query": "Run QC and cluster the cells.",
+    "data_schema": {"obs_columns": []},
+    "analysis_result": {
+      "status": "success",
+      "step_results": [
+        {
+          "tool": "compute_qc_metrics",
+          "summary": {"has_mito": true}
+        },
+        {
+          "tool": "filter_cells_and_genes",
+          "params": {"max_pct_mt": null}
+        }
+      ],
+      "artifacts": ["provenance.json"]
+    },
+    "literature_result": null,
+    "expected_category": "qc",
+    "expected_severity": "warning"
+  },
+  {
+    "id": "missing_provenance",
+    "requires_data": true,
+    "requires_literature": false,
+    "user_query": "Run QC and cluster the cells.",
+    "data_schema": {"obs_columns": []},
+    "analysis_result": {
+      "status": "success",
+      "step_results": [{"tool": "inspect_dataset"}],
+      "artifacts": []
+    },
+    "literature_result": null,
+    "expected_category": "provenance",
+    "expected_severity": "warning"
+  },
+  {
+    "id": "unsupported_claim",
+    "requires_data": false,
+    "requires_literature": true,
+    "user_query": "Check PubMed literature for a claim.",
+    "data_schema": {"obs_columns": []},
+    "analysis_result": null,
+    "literature_result": {
+      "pmids": ["123"],
+      "evidence": [
+        {
+          "pmid": "123",
+          "chunk_id": "123:abstract:0",
+          "text": "CD3D is expressed by T cells."
+        }
+      ],
+      "claims": [
+        {
+          "text": "CD3D is a marker of cardiomyocytes.",
+          "pmid": "123",
+          "chunk_id": "123:abstract:0",
+          "support_type": "verbatim"
+        }
+      ]
+    },
+    "expected_category": "citation",
+    "expected_severity": "error"
+  },
+  {
+    "id": "relevance_claim",
+    "requires_data": false,
+    "requires_literature": true,
+    "user_query": "Find evidence that CD3D is a T-cell marker.",
+    "data_schema": {"obs_columns": []},
+    "analysis_result": null,
+    "literature_result": {
+      "pmids": ["123"],
+      "evidence": [
+        {
+          "pmid": "123",
+          "chunk_id": "123:abstract:0",
+          "text": "Delta opioid receptor mRNA was detected in T cells."
+        }
+      ],
+      "claims": [
+        {
+          "text": "Delta opioid receptor mRNA was detected in T cells.",
+          "pmid": "123",
+          "chunk_id": "123:abstract:0",
+          "support_type": "verbatim"
+        }
+      ]
+    },
+    "expected_category": "relevance",
+    "expected_severity": "warning"
+  },
+  {
+    "id": "clean_case",
+    "requires_data": true,
+    "requires_literature": true,
+    "user_query": "Run QC and check literature.",
+    "data_schema": {"obs_columns": []},
+    "analysis_result": {
+      "status": "success",
+      "step_results": [{"tool": "inspect_dataset"}],
+      "artifacts": ["provenance.json"]
+    },
+    "literature_result": {
+      "pmids": ["123"],
+      "evidence": [
+        {
+          "pmid": "123",
+          "chunk_id": "123:abstract:0",
+          "text": "CD3D is expressed by T cells."
+        }
+      ],
+      "claims": [
+        {
+          "text": "CD3D is expressed by T cells.",
+          "pmid": "123",
+          "chunk_id": "123:abstract:0",
+          "support_type": "verbatim"
+        }
+      ]
+    },
+    "expected_category": null,
+    "expected_severity": null
+  }
+]

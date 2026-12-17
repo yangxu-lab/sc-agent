@@ -1,0 +1,177 @@
+{
+  "recorded_at": "2026-12-16T08:56:10+00:00",
+  "description": "Live demos of the retrieval/relevance upgrade for the CD3D/CD3E T-cell marker query.",
+  "runs": [
+    {
+      "task_id": "retrieval_upgrade_demo",
+      "user_query": "Based only on PubMed literature, find evidence that CD3D and CD3E are T-cell markers. Do not analyze any dataset.",
+      "workflow_plan": {
+        "task_type": "literature_only",
+        "literature_topic": "CD3D and CD3E expression as T-cell markers / pan-T-cell marker genes"
+      },
+      "literature": {
+        "query": "(CD3D[tiab] OR CD3E[tiab]) AND (T-cell[tiab] OR T cell[tiab] OR T-lymphocyte[tiab] OR pan-T[tiab] OR pan-T-cell[tiab]) AND (marker[tiab] OR markers[tiab] OR \"marker gene\"[tiab] OR \"marker genes\"[tiab] OR immunophenotyp*[tiab] OR \"flow cytometry\"[tiab] OR single-cell[tiab] OR scRNA-seq[tiab] OR \"single-cell RNA\"[tiab])",
+        "total_hits": 89,
+        "retrieved_count": 20,
+        "retrieved_pmids": [
+          "38962008",
+          "36138418",
+          "21036494",
+          "19917869",
+          "23746654",
+          "33350431",
+          "21149848",
+          "31914842",
+          "31817155",
+          "35720370",
+          "26241743",
+          "26706697",
+          "40969714",
+          "7633938",
+          "27016308",
+          "30375429",
+          "34837284",
+          "23287708",
+          "39600880",
+          "41200182"
+        ],
+        "selected_pmids": [
+          "33350431",
+          "27016308",
+          "35720370",
+          "19917869",
+          "38962008"
+        ],
+        "claim_count": 5,
+        "claims_preview": [
+          {
+            "pmid": "35720370",
+            "chunk_id": "35720370:abstract:3",
+            "text": "Hemodialysis significantly suppressed the expression levels of T cell receptor (TCR) genes in CD4+ T cell subsets (e.g., TRAV4, CD45, CD3G, CD3D, CD3E) and major histocompatibility complex II (MHC-II) pathway-related genes in monocytes (HLA-DRB1, HLA-DQA2, HLA-DQA1, HLA-DPB1)."
+          },
+          {
+            "pmid": "19917869",
+            "chunk_id": "19917869:abstract:3",
+            "text": "The expression of inflammatory marker genes and proteins was linked to the histopathologic infiltrate, and logistic regression showed a significant association of the T-cell-related markers CD3D and CXCL9 with pCR."
+          },
+          {
+            "pmid": "38962008",
+            "chunk_id": "38962008:abstract:1",
+            "text": "Using Mendelian randomization (MR) and expression quantitative trait loci (eQTL), we screened for potential pathogenic T cell marker genes in RA."
+          },
+          {
+            "pmid": "27016308",
+            "chunk_id": "27016308:abstract:1",
+            "text": "EXPERIMENTAL DESIGN: Transcripts for APOBEC3G, APOBEC3B, and the T-cell markers, CD3D, CD4, CD8A, GZMB, PRF1, and RNF128 were quantified by RT-qPCR for a cohort of 354 HGSOC patients."
+          },
+          {
+            "pmid": "33350431",
+            "chunk_id": "33350431:abstract:2",
+            "text": "Based on CIBERSORT analysis, the difference test and correlation test suggested that CD3D had a strong correlation with T cells, particularly CD8 + T cells, which indicated that CD3D up-regulation may increase T cell immune infiltration in the TME and induce antitumor immunity by activating T lymphocytes."
+          }
+        ]
+      },
+      "review": {
+        "status": "passed",
+        "issues": [
+          {
+            "severity": "warning",
+            "category": "relevance",
+            "message": "Some verbatim evidence extracts do not explicitly mention the query gene(s) CD3D, CD3E: claim[2]",
+            "evidence": [
+              "claim[2]"
+            ],
+            "suggested_action": "Check whether these extracts are relevant context or off-topic; prioritize evidence that directly addresses the query genes."
+          }
+        ]
+      },
+      "status": "completed",
+      "report": "reports/retrieval_upgrade_demo.md"
+    },
+    {
+      "task_id": "retrieval_upgrade_demo2",
+      "user_query": "Based only on PubMed literature, find evidence that CD3D and CD3E are T-cell markers. Do not analyze any dataset.",
+      "workflow_plan": {
+        "task_type": "literature_only",
+        "literature_topic": "PubMed evidence that CD3D and CD3E are T-cell markers"
+      },
+      "literature": {
+        "query": "(CD3D[tiab] OR CD3E[tiab]) AND (T-cell[tiab] OR \"T cell\"[tiab] OR T-lymphocyte[tiab] OR \"T lymphocyte\"[tiab]) AND (marker[tiab] OR markers[tiab] OR immunophenotyping[tiab] OR \"flow cytometry\"[tiab] OR single-cell[tiab] OR scRNA-seq[tiab] OR \"single-cell RNA sequencing\"[tiab] OR \"cell-type marker\"[tiab] OR \"cell type marker\"[tiab])",
+        "total_hits": 85,
+        "retrieved_count": 20,
+        "retrieved_pmids": [
+          "38962008",
+          "36138418",
+          "19917869",
+          "33350431",
+          "23746654",
+          "21036494",
+          "31817155",
+          "31914842",
+          "35720370",
+          "26241743",
+          "26706697",
+          "40969714",
+          "7633938",
+          "27016308",
+          "30375429",
+          "34837284",
+          "31360302",
+          "7495783",
+          "21149848",
+          "39600880"
+        ],
+        "selected_pmids": [
+          "33350431",
+          "30375429",
+          "35720370",
+          "31914842"
+        ],
+        "claim_count": 5,
+        "claims_preview": [
+          {
+            "pmid": "35720370",
+            "chunk_id": "35720370:abstract:3",
+            "text": "Hemodialysis significantly suppressed the expression levels of T cell receptor (TCR) genes in CD4+ T cell subsets (e.g., TRAV4, CD45, CD3G, CD3D, CD3E) and major histocompatibility complex II (MHC-II) pathway-related genes in monocytes (HLA-DRB1, HLA-DQA2, HLA-DQA1, HLA-DPB1)."
+          },
+          {
+            "pmid": "33350431",
+            "chunk_id": "33350431:abstract:3",
+            "text": "Furthermore, the correlation analysis showed that CD3D expression had a strongly positive correlation with immune checkpoints, which indicating that the underlying mechanism involves CD3D mediated regulation of T cell functions in BRCA, and single cell RNA-seq analysis revealed that CD3D correlate with CD8 + T cells and it is itself highly expressed in CD8 + T cells."
+          },
+          {
+            "pmid": "30375429",
+            "chunk_id": "30375429:abstract:0",
+            "text": "In this study, we used radiogenomics profiling to identify MRI-associated immune cell markers in GBM, which was also correlated with prognosis."
+          },
+          {
+            "pmid": "31914842",
+            "chunk_id": "31914842:abstract:0",
+            "text": "Materials & methods: Correlation between CD3D expression and clinical parameters and immune checkpoints of of colon adenocarcinoma (COAD) were analyzed."
+          },
+          {
+            "pmid": "33350431",
+            "chunk_id": "33350431:abstract:2",
+            "text": "Based on CIBERSORT analysis, the difference test and correlation test suggested that CD3D had a strong correlation with T cells, particularly CD8 + T cells, which indicated that CD3D up-regulation may increase T cell immune infiltration in the TME and induce antitumor immunity by activating T lymphocytes."
+          }
+        ]
+      },
+      "review": {
+        "status": "passed",
+        "issues": [
+          {
+            "severity": "warning",
+            "category": "relevance",
+            "message": "Some verbatim evidence extracts do not explicitly mention the query gene(s) CD3D, CD3E: claim[2]",
+            "evidence": [
+              "claim[2]"
+            ],
+            "suggested_action": "Check whether these extracts are relevant context or off-topic; prioritize evidence that directly addresses the query genes."
+          }
+        ]
+      },
+      "status": "completed",
+      "report": "reports/retrieval_upgrade_demo2.md"
+    }
+  ]
+}

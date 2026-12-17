@@ -1,0 +1,281 @@
+{
+  "timestamp": "2026-12-17T11:03:34+00:00",
+  "data_consistency": {
+    "dataset": "data/raw/pbmc3k.h5ad",
+    "plan": "evaluation/fixed_data_plan.json",
+    "reference": "PBMC 3K reference metrics from the independent Phase 1 Scanpy pipeline and the fixed Phase 2 plan.",
+    "status": "success",
+    "error": null,
+    "planned_steps": 10,
+    "executed_steps": 10,
+    "tool_call_success_rate": 1.0,
+    "expected": {
+      "filter_cells_and_genes.n_obs_after": 2643,
+      "filter_cells_and_genes.n_vars_after": 13697,
+      "select_highly_variable_genes.n_hvg": 2000,
+      "run_leiden.n_clusters": 9,
+      "rank_markers.n_rows": 225
+    },
+    "actual": {
+      "filter_cells_and_genes.n_obs_after": 2643,
+      "filter_cells_and_genes.n_vars_after": 13697,
+      "select_highly_variable_genes.n_hvg": 2000,
+      "run_leiden.n_clusters": 9,
+      "rank_markers.n_rows": 225
+    },
+    "matches": {
+      "filter_cells_and_genes.n_obs_after": true,
+      "filter_cells_and_genes.n_vars_after": true,
+      "select_highly_variable_genes.n_hvg": true,
+      "run_leiden.n_clusters": true,
+      "rank_markers.n_rows": true
+    },
+    "fields_checked": 5,
+    "fields_matched": 5,
+    "numerical_consistency": 1.0,
+    "artifacts": [
+      "data/processed/phase7/data_consistency/plan.json",
+      "data/processed/phase7/data_consistency/markers_09_leiden_wilcoxon.csv",
+      "data/processed/phase7/data_consistency/processed.h5ad",
+      "data/processed/phase7/data_consistency/provenance.json",
+      "data/processed/phase7/data_consistency/result.json"
+    ]
+  },
+  "review_detection": {
+    "cases": [
+      {
+        "id": "missing_data_result",
+        "expected_category": "data",
+        "expected_severity": "error",
+        "category_detected": true,
+        "detected": true,
+        "issue_count": 1,
+        "review_status": "needs_revision",
+        "issues": [
+          {
+            "severity": "error",
+            "category": "data",
+            "message": "No data analysis result was produced."
+          }
+        ]
+      },
+      {
+        "id": "failed_data_result",
+        "expected_category": "data",
+        "expected_severity": "error",
+        "category_detected": true,
+        "detected": true,
+        "issue_count": 3,
+        "review_status": "needs_revision",
+        "issues": [
+          {
+            "severity": "error",
+            "category": "data",
+            "message": "Data analysis did not complete successfully. boom"
+          },
+          {
+            "severity": "error",
+            "category": "data",
+            "message": "Analysis result contains no executed steps."
+          },
+          {
+            "severity": "warning",
+            "category": "provenance",
+            "message": "Analysis result does not list a provenance.json artifact."
+          }
+        ]
+      },
+      {
+        "id": "missing_literature_result",
+        "expected_category": "literature",
+        "expected_severity": "error",
+        "category_detected": true,
+        "detected": true,
+        "issue_count": 1,
+        "review_status": "needs_revision",
+        "issues": [
+          {
+            "severity": "error",
+            "category": "literature",
+            "message": "No literature retrieval result was produced."
+          }
+        ]
+      },
+      {
+        "id": "orphan_pmid",
+        "expected_category": "evidence",
+        "expected_severity": "error",
+        "category_detected": true,
+        "detected": true,
+        "issue_count": 2,
+        "review_status": "needs_revision",
+        "issues": [
+          {
+            "severity": "error",
+            "category": "evidence",
+            "message": "Evidence contains PMID(s) not present in the retrieved PMID list: 123"
+          },
+          {
+            "severity": "warning",
+            "category": "evidence",
+            "message": "Some retrieved PMIDs have no evidence chunk: 999"
+          }
+        ]
+      },
+      {
+        "id": "missing_evidence_pmid",
+        "expected_category": "evidence",
+        "expected_severity": "warning",
+        "category_detected": true,
+        "detected": true,
+        "issue_count": 1,
+        "review_status": "passed",
+        "issues": [
+          {
+            "severity": "warning",
+            "category": "evidence",
+            "message": "Some retrieved PMIDs have no evidence chunk: 999"
+          }
+        ]
+      },
+      {
+        "id": "bad_evidence_chunk",
+        "expected_category": "evidence",
+        "expected_severity": "error",
+        "category_detected": true,
+        "detected": true,
+        "issue_count": 1,
+        "review_status": "needs_revision",
+        "issues": [
+          {
+            "severity": "error",
+            "category": "evidence",
+            "message": "Some evidence chunks lack chunk_id or text."
+          }
+        ]
+      },
+      {
+        "id": "no_literature_evidence",
+        "expected_category": "evidence",
+        "expected_severity": "warning",
+        "category_detected": true,
+        "detected": true,
+        "issue_count": 2,
+        "review_status": "passed",
+        "issues": [
+          {
+            "severity": "warning",
+            "category": "evidence",
+            "message": "No literature evidence chunks were retrieved."
+          },
+          {
+            "severity": "warning",
+            "category": "evidence",
+            "message": "No PMIDs were retrieved."
+          }
+        ]
+      },
+      {
+        "id": "condition_without_replication",
+        "expected_category": "statistical_design",
+        "expected_severity": "error",
+        "category_detected": true,
+        "detected": true,
+        "issue_count": 1,
+        "review_status": "blocked",
+        "issues": [
+          {
+            "severity": "error",
+            "category": "statistical_design",
+            "message": "The request appears to require a condition-level comparison, but the dataset exposes no donor/sample/condition metadata. Cells cannot be treated as independent biological replicates."
+          }
+        ]
+      },
+      {
+        "id": "mito_without_filter",
+        "expected_category": "qc",
+        "expected_severity": "warning",
+        "category_detected": true,
+        "detected": true,
+        "issue_count": 1,
+        "review_status": "passed",
+        "issues": [
+          {
+            "severity": "warning",
+            "category": "qc",
+            "message": "Mitochondrial genes were detected, but max_pct_mt was not set in filter_cells_and_genes."
+          }
+        ]
+      },
+      {
+        "id": "missing_provenance",
+        "expected_category": "provenance",
+        "expected_severity": "warning",
+        "category_detected": true,
+        "detected": true,
+        "issue_count": 1,
+        "review_status": "passed",
+        "issues": [
+          {
+            "severity": "warning",
+            "category": "provenance",
+            "message": "Analysis result does not list a provenance.json artifact."
+          }
+        ]
+      },
+      {
+        "id": "unsupported_claim",
+        "expected_category": "citation",
+        "expected_severity": "error",
+        "category_detected": true,
+        "detected": true,
+        "issue_count": 1,
+        "review_status": "needs_revision",
+        "issues": [
+          {
+            "severity": "error",
+            "category": "citation",
+            "message": "Some verbatim evidence extracts are not verifiably supported by their cited evidence chunks: claim[0] is not verbatim in 123:abstract:0"
+          }
+        ]
+      },
+      {
+        "id": "relevance_claim",
+        "expected_category": "relevance",
+        "expected_severity": "warning",
+        "category_detected": true,
+        "detected": true,
+        "issue_count": 1,
+        "review_status": "passed",
+        "issues": [
+          {
+            "severity": "warning",
+            "category": "relevance",
+            "message": "Some verbatim evidence extracts do not explicitly mention the query gene(s) CD3D: claim[0]"
+          }
+        ]
+      },
+      {
+        "id": "clean_case",
+        "expected_category": null,
+        "expected_severity": null,
+        "category_detected": null,
+        "detected": true,
+        "issue_count": 0,
+        "review_status": "passed",
+        "issues": []
+      }
+    ],
+    "error_cases": 12,
+    "detected_count": 12,
+    "detection_rate": 1.0,
+    "clean_cases": 1,
+    "false_positive_count": 0
+  },
+  "summary": {
+    "numerical_consistency": 1.0,
+    "tool_call_success_rate": 1.0,
+    "review_detection_rate": 1.0,
+    "review_false_positives_clean": 0
+  }
+}
